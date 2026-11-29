@@ -1,0 +1,17 @@
+﻿# Secrets: real settings with password and JWT key (see TodoApi\appsettings.example.json)
+appsettings.json
+appsettings.Development.json
+
+# Build output and dependencies
+bin/
+obj/
+node_modules/
+build/
+
+# Not part of the submission
+branding/
+reset-mysql-root.ps1
+
+# OS and editor files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,13 @@
+CREATE DATABASE IF NOT EXISTS ToDoDB;
+USE ToDoDB;
+
+CREATE TABLE IF NOT EXISTS Items (
+    Id         INT NOT NULL AUTO_INCREMENT,
+    Name       VARCHAR(100),
+    IsComplete TINYINT(1),
+    PRIMARY KEY (Id)
+);
+
+INSERT INTO Items (Name, IsComplete)
+SELECT * FROM (SELECT 'Learn Minimal API', 0 UNION ALL SELECT 'Connect to MySQL', 0) AS seed
+WHERE NOT EXISTS (SELECT 1 FROM Items);
