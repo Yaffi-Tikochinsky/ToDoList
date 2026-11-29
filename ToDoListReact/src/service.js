@@ -1,7 +1,8 @@
 import axios from 'axios';
 
-// Config Defaults - every request will start with this address (the http port of the API)
-axios.defaults.baseURL = "http://localhost:5023";
+// Config Defaults - every request will start with this address (the API).
+// The address comes from the environment (.env locally, Environment tab on Render); it is baked in at build time.
+axios.defaults.baseURL = process.env.REACT_APP_API_URL;
 
 // Request interceptor - attach the token (if we have one) to every request
 axios.interceptors.request.use(config => {

@@ -1,6 +1,7 @@
 ﻿# Secrets: real settings with password and JWT key (see TodoApi\appsettings.example.json)
 appsettings.json
 appsettings.Development.json
+.env
 
 # Build output and dependencies
 bin/

@@ -1,9 +1,9 @@
 FROM mcr.microsoft.com/dotnet/aspnet:9.0 AS base
 WORKDIR /app
-EXPOSE 443
-EXPOSE 80
+EXPOSE 10000
 
-ENV ASPNETCORE_URLS=http://+:443
+# Render sends traffic to the port in $PORT (10000 by default)
+ENV ASPNETCORE_URLS=http://+:10000
 
 FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:9.0 AS build
 ARG configuration=Release
