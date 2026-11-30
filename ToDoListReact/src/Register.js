@@ -26,12 +26,18 @@ function Register() {
         <h1>register</h1>
       </header>
       <form className="auth-form" onSubmit={handleSubmit}>
-        <input className="new-todo" placeholder="Username" value={username}
-          onChange={(e) => setUsername(e.target.value)} />
-        <input className="new-todo" type="password" placeholder="Password" value={password}
-          onChange={(e) => setPassword(e.target.value)} />
+        <label className="field">
+          <span>Username</span>
+          <input className="field-input" autoComplete="username" value={username}
+            onChange={(e) => setUsername(e.target.value)} />
+        </label>
+        <label className="field">
+          <span>Password</span>
+          <input className="field-input" type="password" autoComplete="new-password" value={password}
+            onChange={(e) => setPassword(e.target.value)} />
+        </label>
         <button type="submit" className="auth-btn">Register</button>
-        {error && <p className="auth-error">{error}</p>}
+        {error && <p className="auth-error" role="alert">{error}</p>}
         <p className="auth-link">Already registered? <Link to="/login">Login</Link></p>
       </form>
     </section>
